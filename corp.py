@@ -31,8 +31,16 @@ mon_champ = Entry(graphique) # création
 graphique.create_window(200, 200, window = mon_champ) # on place le champ sur le canevas
 
 ## Affichage d'une image sur le canevas. L'image doit être au même endroit que le fichier python
-logo_python = PhotoImage(file = "vache.jpg", master = root) # création
-graphique.create_image(500, 200, image = logo_python) # on place l'image sur le canevas
+mouton = PhotoImage(file = "mouton.png", master = root) # création
+mouton = mouton.subsample(6, 6) # Divise la largeur et la hauteur par 3
+graphique.create_image(500, 600, image = mouton) # on place l'image sur le canevas
+graphique.create_image(1000, 600, image = mouton) # on place l'image sur le canevas
+
+vache = PhotoImage(file = "vache.png", master = root) # création
+vache = vache.subsample(6, 6) # Divise la largeur et la hauteur par 3
+graphique.create_image(500, 300, image = vache) # on place l'image sur le canevas
+graphique.create_image(1000, 300, image = vache) # on place l'image sur le canevas
+
 
 ## Affichage de texte sur le canevas. Statique (non affecté) ou dynamique (affecté)
 graphique.create_text(200, 100, text = "Je me rappelle de :") # statique
@@ -44,7 +52,7 @@ reponse = graphique.create_text(200, 130, text = "", justify = "center", fill = 
 
 def verif(select1, select2):
     if select1 == select2:
-        ... # faire retourner les deux cartes
+        ... #faire retourner les deux cartes
     else:
         ... #les passer en rouge une sec
 
@@ -55,6 +63,7 @@ def verif(select1, select2):
 
 
 
+
+
 root.mainloop() # boucle obligatoire pour exécuter le module tkinter.
                 # doit être la dernière ligne du code !
-
